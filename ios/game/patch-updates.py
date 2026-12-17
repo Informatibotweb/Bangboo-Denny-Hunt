@@ -16,8 +16,8 @@ IOS_KIND = """  if (typeof window !== 'undefined' && window.bangbooApp && window
 
 IOS_PLAN = """  if (kind === 'ios') {
     // Su iOS l'IPA si installa dal NexiGames Launcher, mai dal browser.
-    const one = single(/-iOS\\.ipa$/i) || single(/(^|[^-])iOS\\.ipa$/i);
-    if (one) return { type: 'launcher', parts: [one], message: 'Aggiorna con il NexiGames Launcher: scarica l\\'IPA e installalo.' };
+    const ipa = usable.find(a => /iOS\\.ipa$/i.test(a.name) && !/launcher/i.test(a.name));
+    if (ipa) return { type: 'launcher', parts: [ipa], message: 'Aggiorna con il NexiGames Launcher: scarica l\\'IPA e installalo.' };
     return { type: 'none' };
   }
 """
