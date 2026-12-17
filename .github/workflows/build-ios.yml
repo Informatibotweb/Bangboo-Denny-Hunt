@@ -34,10 +34,10 @@ jobs:
         run: chmod +x ios/build.sh && ./ios/build.sh "$TAG"
 
       - name: Pubblica gli IPA nella release
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || inputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
         run: |
           gh release upload "$TAG" dist/*.ipa \
             --repo "${{ github.repository }}" --clobber
