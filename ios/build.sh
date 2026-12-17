@@ -113,8 +113,8 @@ build_ipa() { # build_ipa <cartella progetto> <scheme> <nome ipa> [versione]
     -project "$proj/$scheme.xcodeproj" \
     -scheme "$scheme" \
     -configuration Release \
-    -sdk iphoneos \
-    -derivedPath "$WORK/$scheme-derived" \
+    -destination 'generic/platform=iOS' \
+    -derivedDataPath "$WORK/$scheme-derived" \
     CODE_SIGNING_ALLOWED=NO \
     CODE_SIGNING_REQUIRED=NO \
     CODE_SIGN_IDENTITY="" \

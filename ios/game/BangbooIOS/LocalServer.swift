@@ -30,23 +30,26 @@ final class LocalServer {
         }
         listener.stateUpdateHandler = { state in
             if case .failed(let err) = state {
-                NSLog("Nexibot server: %s", err.localizedDescription)
+                NSLog("Nexibot server: \(err.localizedDescription)")
             }
         }
         listener.start(queue: queue)
 
         // Attende (al massimo 2 s) che il sistema assegni la porta.
         let deadline = Date().addingTimeInterval(2.0)
-        while listener.state != .ready && Date() < deadline {
+        while Date() < deadline {
+            if case .ready = listener.state { break }
             Thread.sleep(forTimeInterval: 0.01)
         }
-        guard listener.state == .ready, let port = listener.port else {
+        let port: UInt16?
+        if case .ready = listener.state { port = listener.port?.rawValue } else { port = nil }
+        guard let port = port else {
             listener.cancel()
             throw NSError(domain: "NexibotServer", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "Porta locale non disponibile."])
         }
         self.listener = listener
-        return URL(string: "http://127.0.0.1:\(port.rawValue)/index.html")!
+        return URL(string: "http://127.0.0.1:\(port)/index.html")!
     }
 
     // MARK: - Connessioni
@@ -119,7 +122,7 @@ final class LocalServer {
         let chunk = data.subdata(in: index..<end)
         conn.send(content: chunk, completion: .contentProcessed { [weak self] error in
             if let error = error {
-                NSLog("Nexibot server: invio non riuscito (%s)", error.localizedDescription)
+                NSLog("Nexibot server: invio non riuscito (\(error.localizedDescription))")
                 conn.cancel()
                 return
             }

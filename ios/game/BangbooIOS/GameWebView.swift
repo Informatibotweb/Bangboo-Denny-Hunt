@@ -100,7 +100,7 @@ struct GameWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
                      withError error: Error) {
-            NSLog("Nexibot web: %s", error.localizedDescription)
+            NSLog("Nexibot web: \(error.localizedDescription)")
         }
     }
 }
