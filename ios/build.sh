@@ -55,9 +55,9 @@ if [ -f "$WEB/index.html" ] && [ -z "${FORCE_GAME_SRC:-}" ]; then
 else
   rm -rf "$WORK/release" && mkdir -p "$WORK/release"
   if [ -n "$TAG" ]; then
-    gh release download "$TAG" -R "$REPO_SLUG" -p '*sorgente*.zip' -D "$WORK/release" -f
+    gh release download "$TAG" -R "$REPO_SLUG" -p '*sorgente*.zip' -D "$WORK/release" --clobber
   else
-    gh release download -R "$REPO_SLUG" -p '*sorgente*.zip' -D "$WORK/release" -f
+    gh release download -R "$REPO_SLUG" -p '*sorgente*.zip' -D "$WORK/release" --clobber
   fi
   ZIP="$(ls -t "$WORK/release"/*.zip | head -1)"
   echo "sorgente: $(basename "$ZIP")"
