@@ -19,16 +19,13 @@ permissions:
 
 jobs:
   build-ios:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Seleziona Xcode
-        run: |
-          XCODE="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort | tail -1)"
-          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
-          xcodebuild -version
+      - name: Verifica Xcode
+        run: xcodebuild -version
 
       - name: Compila gli IPA
         env:
