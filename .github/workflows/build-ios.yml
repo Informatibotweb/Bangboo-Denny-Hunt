@@ -1,0 +1,53 @@
+name: Build iOS
+
+# Compila il launcher e il gioco per iOS e pubblica gli .ipa nella release:
+# quando un collega pubblica una nuova release, qui esce subito l'IPA giusto
+# e il NexiGames Launcher lo rileva e lo scarica.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag della release (vuoto = ultima)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Seleziona Xcode
+        run: |
+          XCODE="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort | tail -1)"
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
+          xcodebuild -version
+
+      - name: Compila gli IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+        run: chmod +x ios/build.sh && ./ios/build.sh "$TAG"
+
+      - name: Pubblica gli IPA nella release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" dist/*.ipa \
+            --repo "${{ github.repository }}" --clobber
+
+      - name: Salva gli IPA come artefatto
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipa-ios
+          path: dist/*.ipa
+          if-no-files-found: error

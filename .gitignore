@@ -1,0 +1,10 @@
+# Contenuti del gioco: si ricavano dalla release di GitHub durante il build
+ios/game/web/
+
+# Output dei build
+build-ios/
+dist/
+
+.DS_Store
+__pycache__/
+*.log
