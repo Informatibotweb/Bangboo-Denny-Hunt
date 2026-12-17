@@ -196,7 +196,7 @@ final class ReleaseStore: ObservableObject {
         var text = body
             .replacingOccurrences(of: "!\\[[^\\]]*\\]\\([^)]*\\)", with: "", options: .regularExpression)
             .replacingOccurrences(of: "\\[([^\\]]+)\\]\\([^)]*\\)", with: "$1", options: .regularExpression)
-            .replacingOccurrences(of: "^#{1,6}\\s*", with: "", options: [.regularExpression, .anchorsMatchLines])
+            .replacingOccurrences(of: "(?m)^#{1,6}\\s*", with: "", options: .regularExpression)
             .replacingOccurrences(of: "\\*\\*([^*]+)\\*\\*", with: "$1", options: .regularExpression)
             .replacingOccurrences(of: "`([^`]+)`", with: "$1", options: .regularExpression)
             .replacingOccurrences(of: "\r\n", with: "\n")
