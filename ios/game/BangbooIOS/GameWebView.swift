@@ -39,12 +39,15 @@ struct GameWebView: UIViewRepresentable {
 
     /// Ponte JavaScript: il gioco riconosce iOS e sa aprire il NexiGames Launcher.
     static let bridgeJS = """
-    window.bangbooApp = {
-      platform: 'ios',
-      arch: 'arm64',
-      openLauncher: function () { window.location.href = 'nexigames://update'; },
-      openExternal: function (u) { window.location.href = String(u); }
-    };
+    (function () {
+      var bridge = {
+        openLauncher: function () { window.location.href = 'nexigames://update'; },
+        openExternal: function (u) { window.location.href = String(u); },
+        toggleFullscreen: function () { /* su iOS l'app è già a schermo intero */ }
+      };
+      window.bangbooApp = Object.assign({ platform: 'ios', arch: 'arm64' }, bridge);
+      window.nexiApp    = Object.assign({ platform: 'ios', arch: 'arm64' }, bridge);
+    })();
     true;
     """
 

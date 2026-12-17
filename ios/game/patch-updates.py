@@ -12,6 +12,7 @@ import io
 import sys
 
 IOS_KIND = """  if (typeof window !== 'undefined' && window.bangbooApp && window.bangbooApp.platform === 'ios') return 'ios';
+  if (typeof window !== 'undefined' && window.nexiApp && window.nexiApp.platform === 'ios') return 'ios';
 """
 
 IOS_PLAN = """  if (kind === 'ios') {
