@@ -18,7 +18,7 @@ IOS_DIR="$(pwd)"
 REPO_ROOT="$(dirname "$IOS_DIR")"    # .../repo
 DIST="$REPO_ROOT/dist"
 WORK="$REPO_ROOT/build-ios"
-REPO_SLUG="${REPO_SLUG:-Informatibotweb/Bangboo-Denny-Hunt}"
+REPO_SLUG="${REPO_SLUG:-Informatibotweb/Nexibot-Caccia-alle-Orbite}"
 TAG="${1:-}"
 XCGEN_VERSION="2.49.1"
 

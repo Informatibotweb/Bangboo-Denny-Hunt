@@ -143,8 +143,8 @@ final class ReleaseStore: ObservableObject {
         case failed(String)
     }
 
-    static let apiURL = URL(string: "https://api.github.com/repos/Informatibotweb/Bangboo-Denny-Hunt/releases/latest")!
-    static let fallbackPage = URL(string: "https://github.com/Informatibotweb/Bangboo-Denny-Hunt/releases/latest")!
+    static let apiURL = URL(string: "https://api.github.com/repos/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/latest")!
+    static let fallbackPage = URL(string: "https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/latest")!
 
     @Published var release: GitHubRelease?
     @Published var phase: Phase = .idle

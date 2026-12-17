@@ -59,10 +59,15 @@ struct GameWebView: UIViewRepresentable {
 
             // Il gioco chiede di aprire il launcher: si passa all'app "NexiGames Launcher".
             if scheme == "nexigames" {
-                if let target = URL(string: "nexigames://update") {
-                    UIApplication.shared.open(target)
-                }
                 decisionHandler(.cancel)
+                let target = URL(string: "nexigames://update")!
+                UIApplication.shared.open(target) { ok in
+                    guard !ok else { return }   // launcher installato: stop
+                    // Launcher non installato: si apre la pagina delle release.
+                    if let page = URL(string: "https://github.com/Informatibotweb/Nexibot-Caccia-alle-Orbite/releases/latest") {
+                        UIApplication.shared.open(page)
+                    }
+                }
                 return
             }
 

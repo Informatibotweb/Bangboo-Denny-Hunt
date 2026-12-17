@@ -9,18 +9,7 @@ struct NexibotApp: App {
             GameScreen()
                 .environmentObject(host)
                 .background(Color.black.ignoresSafeArea())
-                .persistentColorSchemeDark()
-        }
-    }
-}
-
-private extension View {
-    @ViewBuilder
-    func persistentColorSchemeDark() -> some View {
-        if #available(iOS 15.0, *) {
-            self.preferredColorScheme(.dark)
-        } else {
-            self
+                .preferredColorScheme(.dark)
         }
     }
 }
